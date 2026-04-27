@@ -1,0 +1,21 @@
+metadata:
+  slug: acme-users-sync
+  name: ACME Users Sync
+compatibility_mode: strict
+steps:
+  - kind: query
+    slug: fetch-users
+    name: Fetch users from Postgres
+    query:
+      data_source_slug: acme-postgres
+      operation_type: sql
+      operation_ref: list-active-users
+      parameters:
+        is_active: true
+        limit: 100
+  - kind: sink
+    slug: acme-users-sync
+    sink:
+      input:
+        from_step: fetch-users
+      backend: noop
